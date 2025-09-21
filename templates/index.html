@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>TaskMaster</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>📌 TaskMaster</h1>
+
+    <form action="{{ url_for('ajouter') }}" method="post">
+        <input type="text" name="titre" placeholder="Titre de la tâche" required>
+        <input type="text" name="description" placeholder="Description (optionnel)">
+        <button type="submit">Ajouter</button>
+    </form>
+
+    <h2>Liste des tâches</h2>
+    {% if taches %}
+        <ul>
+        {% for t in taches %}
+            <li>
+                <b>{{ t.titre }}</b> - {{ t.description or "Pas de description" }}
+                {% if t.terminee %}
+                    ✅ (Terminée)
+                {% else %}
+                    ❌ <a href="{{ url_for('terminer', id=t.id) }}">Marquer comme terminée</a>
+                {% endif %}
+                | <a href="{{ url_for('supprimer', id=t.id) }}">🗑️ Supprimer</a>
+            </li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>📭 Aucune tâche pour le moment.</p>
+    {% endif %}
+</body>
+</html>
